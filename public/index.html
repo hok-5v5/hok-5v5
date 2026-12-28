@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>王者5V5内战 · 随机组队</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">王</span>
+        <div>
+          <h1>王者 5V5 内战</h1>
+          <p class="sub" id="onlineTip">正在连接组队大厅…</p>
+        </div>
+      </div>
+      <button class="btn ghost small" id="copyLinkBtn">复制链接</button>
+    </header>
+
+    <main class="content">
+      <!-- 加入面板 -->
+      <section class="panel join-panel" id="joinPanel">
+        <div class="join-badge">5V5</div>
+        <h2>输入你的代号</h2>
+        <p class="hint">10 人满员后由房主随机分队、分位置、抽英雄</p>
+        <form id="joinForm" autocomplete="off">
+          <input
+            type="text"
+            id="nameInput"
+            maxlength="10"
+            placeholder="例如：佛山第一打野"
+            aria-label="输入代号"
+          />
+          <button type="submit" class="btn primary block" id="enterBtn">进入大厅</button>
+        </form>
+      </section>
+
+      <!-- 大厅面板 -->
+      <section class="panel hall-panel hidden" id="hallPanel">
+        <div class="section-head">
+          <h2>等候区 <span class="count" id="waitCount">0/10</span></h2>
+          <p class="hint" id="ownerTip">首位加入者默认为房主</p>
+        </div>
+
+        <div class="player-grid" id="playerGrid"></div>
+
+        <div class="actions" id="ownerActions">
+          <button class="btn primary block" id="startBtn" disabled>开始随机抽签</button>
+        </div>
+        <p class="center-hint" id="waitHint"></p>
+      </section>
+
+      <!-- 结果面板 -->
+      <section class="panel result-panel hidden" id="resultPanel">
+        <div class="game-tag" id="gameTag">GAME 1</div>
+        <div class="versus">
+          <div class="team-name blue-name">蓝色方</div>
+          <div class="vs-badge">VS</div>
+          <div class="team-name red-name">红色方</div>
+        </div>
+
+        <div class="teams">
+          <div class="team blue-team" id="blueTeam"></div>
+          <div class="team red-team" id="redTeam"></div>
+        </div>
+
+        <div class="actions" id="resultActions"></div>
+        <button class="btn ghost block" id="copyReportBtn">复制战报</button>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "hok-5v5-team",
+  "version": "1.0.0",
+  "private": true,
+  "description": "王者 5V5 内战实时随机组队工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
